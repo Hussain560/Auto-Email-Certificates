@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .message {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-line;
+            text-align: right;
+            direction: rtl;
+        }
+        .greeting {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .content {
+            margin: 20px 0;
+            line-height: 1.8;
+            text-align: right;
+            direction: rtl;
+        }
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+        .highlight {
+            color: #2980b9;
+            font-weight: bold;
+        }
+        .social-links {
+            margin-top: 20px;
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            transition: opacity 0.3s;
+        }
+        
+        .social-icon:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="cid:header_image" alt="نادي الأمن السيبراني" style="width: 100%; max-width: 600px;" />
+        </div>
+        <div class="message">
+            <div class="greeting">
+                السلام عليكم ورحمة الله وبركاته 
+                <span class="highlight">{{ name }}</span>،
+            </div>
+            <div class="content">
+                نبارك لك حصولك على شهادة حضور
+                <span style="font-weight:bold; color:#2980b9;">
+                    {{ event_name }}
+                </span>! 🥳✨.
+                <br>
+                {{ message | replace('\n\n', '</div><div class="content">') | safe }}
+            </div>
+        </div>
+        <div class="signature">
+            مع أطيب التحيات،<br>
+            <span class="highlight">نادي الأمن السيبراني</span> 🛡️
+        </div>
+        <div class="social-links">
+            <a href="https://x.com/CCSIT_CS" target="_blank">
+                <img class="social-icon" src="cid:twitter_icon" alt="Twitter/X" />
+            </a>
+            <a href="https://t.me/ccsit_cs" target="_blank">
+                <img class="social-icon" src="cid:telegram_icon" alt="Telegram" />
+            </a>
+            <a href="https://www.linkedin.com/company/cybersecurityclub/posts/?feedView=all" target="_blank">
+                <img class="social-icon" src="cid:linkedin_icon" alt="LinkedIn" />
+            </a>
+        </div>
+    </div>
+</body>
+</html>

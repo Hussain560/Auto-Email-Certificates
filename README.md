@@ -1,0 +1,201 @@
+
+# Auto Email Certificates
+
+Automate the creation of personalized certificates and send them as HTML emails with attachments. Ideal for events, workshops, and academic use. Supports batch processing, error logging, and Arabic/RTL text.
+
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Auto--Email--Certificates-blue?logo=github)](https://github.com/Hussain560/Auto-Email-Certificates)
+
+Automated certificate generation and email distribution system. Generate personalized PNG certificates and send them via beautifully formatted HTML emails with inline images and attachments.
+
+## ✨ Features
+
+- 🎓 **Certificate Generation** - Create personalized PNG certificates from templates
+- 📧 **Automated Email Distribution** - Send HTML emails with inline images and attachments
+- 🌍 **RTL & Arabic Support** - Full support for right-to-left languages
+- 📊 **CSV-Based Input** - Easy recipient management with CSV files
+- 🔄 **Error Handling** - Automatic logging of failed sends for retry
+- 🖥️ **Cross-Platform** - Works on Windows, macOS, and Linux
+- 📝 **Interactive CLI** - User-friendly command-line interface
+
+## 📋 Prerequisites
+
+- Python 3.8 or higher
+- SMTP server credentials (Gmail, Outlook, etc.)
+
+## 🚀 Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Hussain560/Auto-Email-Certificates.git
+   cd Auto-Email-Certificates
+   ```
+
+2. **Create a virtual environment and activate it:**
+   ```bash
+   python -m venv .venv
+   
+   # On Windows
+   .venv\Scripts\activate
+   
+   # On macOS/Linux
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## ⚙️ Configuration
+
+1. **Create a `.env` file in the project root:**
+   ```bash
+   # Copy the example file
+   cp .env.example .env
+   ```
+
+2. **Configure your SMTP credentials in `.env`:**
+   ```env
+   SMTP_SERVER=smtp.gmail.com
+   SMTP_PORT=587
+   EMAIL_USER=your-email@example.com
+   EMAIL_PASSWORD=your-app-password
+   ```
+
+   > **Note:** For Gmail, you need to use an [App Password](https://support.google.com/accounts/answer/185833). Regular passwords won't work with 2FA enabled.
+
+## 📁 Project Structure
+
+```
+Auto-Email-Certificates/
+├── src/                        # Application source code
+│   ├── main.py                 # CLI entry point
+│   ├── certificate_generator.py # Certificate creation logic
+│   ├── email_sender.py         # SMTP and email handling
+│   ├── csv_handler.py          # CSV processing and validation
+│   ├── template_handler.py     # Template management
+│   └── config.py               # Configuration and environment variables
+├── data/
+│   ├── recipients.csv          # Input: recipient list (name, email)
+│   └── not_sent_emails.csv     # Output: failed email log
+├── templates/
+│   ├── email_template.html     # HTML email template
+│   ├── certificate_template.png # Certificate background
+│   ├── font.ttf                # Custom font for certificates
+│   ├── header.jpg              # Email header image
+│   └── icons/                  # Email icons
+├── Certificates/               # Generated certificates output
+├── requirements.txt            # Python dependencies
+├── .env.example               # Environment variables template
+└── README.md
+```
+
+## 📝 Preparing Your Data
+
+### Recipients CSV
+
+Create a `recipients.csv` file in the `data/` folder with the following format:
+
+```csv
+name,email
+John Doe,john@example.com
+Jane Smith,jane@example.com
+Ahmed Ali,ahmed@example.com
+```
+
+### Required Templates
+
+Place the following files in the `templates/` folder:
+- `certificate_template.png` - Background image for certificates
+- `font.ttf` - Font file for text rendering (supports Arabic/RTL)
+- `email_template.html` - HTML template for emails
+- `header.jpg` - Email header image
+- `icons/` - Folder containing email icons
+
+## 🎯 Usage
+
+Run the application:
+
+```bash
+python src/main.py
+```
+
+### Interactive Menu
+
+```
+========================================
+Certificate Management System
+========================================
+
+1. Generate Certificates
+2. Send Emails
+3. Exit
+```
+
+### Available Options
+
+1. **Generate Certificates**
+   - Reads `data/recipients.csv`
+   - Creates personalized PNG certificates
+   - Saves to `Certificates/` folder
+
+2. **Send Emails**
+   - Sends HTML emails with embedded images
+   - Attaches generated certificates
+   - Logs failures to `data/not_sent_emails.csv`
+
+3. **Exit**
+   - Closes the application
+
+### Example Session
+
+```
+Please select an option (1-3): 1
+
+2024-12-14 10:30:15 - INFO - Starting certificate generation process
+2024-12-14 10:30:15 - INFO - Successfully loaded 3 recipients from data\recipients.csv
+2024-12-14 10:30:16 - INFO - Generated certificate for Ahmed Ali
+2024-12-14 10:30:16 - INFO - Certificate saved: C:\...\Certificates\Ahmed_Ali.png
+...
+Certificate Generation Complete!
+```
+
+## 🔧 Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| **SMTP Authentication Error** | Enable App Passwords for Gmail/Outlook, verify credentials in `.env` |
+| **Missing Templates** | Ensure all required files exist in `templates/` folder |
+| **Font Rendering Issues** | Verify `font.ttf` supports your character set (especially for Arabic/RTL) |
+| **CSV Parsing Errors** | Check CSV format: use `name,email` headers, UTF-8 encoding |
+| **Email Not Sending** | Check SMTP server, port (587), and TLS settings |
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Hussain Albayabi  |  KFU CCSIT Cybersecurity Club**
+
+## 🙏 Acknowledgments
+
+- Built with Python, Pillow, and Jinja2
+- Supports Arabic text rendering with arabic-reshaper and python-bidi
+
+---
+
+**⚠️ Security Note:** Never commit your `.env` file to version control. It contains sensitive credentials and is already included in `.gitignore`.
