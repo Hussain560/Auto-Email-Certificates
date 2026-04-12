@@ -36,15 +36,21 @@ class CertificateGenerator:
         font_path: Path to TrueType font file for rendering names
         output_dir: Directory where generated certificates are saved
         use_raqm: Boolean indicating if RAQM layout engine is available
+        language: Language for certificate generation ('en' or 'ar')
     """
     
-    def __init__(self):
-        """Initialize the generator and validate required files exist."""
+    def __init__(self, language='ar'):
+        """Initialize the generator and validate required files exist.
+        
+        Args:
+            language: 'en' for English or 'ar' for Arabic (default: 'ar')
+        """
         # Set up directory paths relative to project root
         self.base_dir = Path(__file__).parent.parent
         self.template_path = self.base_dir / 'templates' / 'certificate_template.png'
         self.font_path = self.base_dir / 'templates' / 'font.ttf'
         self.output_dir = self.base_dir / 'Certificates'
+        self.language = language
         
         # Create output directory if it doesn't exist
         self.output_dir.mkdir(exist_ok=True)
@@ -55,6 +61,7 @@ class CertificateGenerator:
             raise FileNotFoundError(f"Font file not found at {self.font_path}")
         
         logging.info(f"Using font: {self.font_path}")
+        logging.info(f"Certificate language: {'English' if language == 'en' else 'Arabic'}")
         
         # Check if RAQM is available
         self.use_raqm = self._check_raqm()
@@ -77,21 +84,18 @@ class CertificateGenerator:
             return False
 
     def process_name(self, full_name):
-        """Extract first and last name from a full name.
+        """Return the full name exactly as provided in the CSV.
         
-        Simplifies long names by keeping only first and last parts.
-        Example: "Ahmed Mohamed Ali" becomes "Ahmed Ali"
+        No processing or simplification - uses the complete name.
+        Example: "Ali Al ismail" stays "Ali Al ismail"
         
         Args:
-            full_name: Full name string (may contain multiple parts)
+            full_name: Full name string from CSV
             
         Returns:
-            str: Processed name with first and last name only
+            str: The full name with trimmed whitespace
         """
-        parts = str(full_name).strip().split()
-        if len(parts) >= 2:
-            return f"{parts[0]} {parts[-1]}"
-        return full_name
+        return str(full_name).strip()
 
     def format_arabic_text(self, text):
         """Format Arabic text for proper RTL (right-to-left) rendering.
@@ -106,6 +110,10 @@ class CertificateGenerator:
         Returns:
             str: Formatted text ready for rendering
         """
+        # For English, no special formatting needed
+        if self.language == 'en':
+            return text
+            
         if self.use_raqm:
             # RAQM handles Arabic natively, return text as-is
             return text
@@ -128,7 +136,7 @@ class CertificateGenerator:
         
         Process:
           1. Open certificate template image
-          2. Process the recipient's name (extract first + last)
+          2. Use the recipient's full name from CSV (no processing)
           3. Format Arabic text if needed
           4. Calculate text positioning (centered horizontally)
           5. Render text with specified font, size, and color
@@ -158,8 +166,8 @@ class CertificateGenerator:
             display_text = self.format_arabic_text(processed_name)
             
             # Load font with appropriate size and layout engine
-            font_size = 66
-            if self.use_raqm:
+            font_size = 78
+            if self.use_raqm and self.language == 'ar':
                 font = ImageFont.truetype(str(self.font_path), font_size, layout_engine=ImageFont.Layout.RAQM)
             else:
                 font = ImageFont.truetype(str(self.font_path), font_size)
@@ -171,16 +179,19 @@ class CertificateGenerator:
             
             # Position text: centered horizontally, positioned at 2.8 ratio vertically
             x = img.width // 2
-            y = int(img.height / 2.8)
+            y = int(img.height / 2.9)
             
             # Draw text on the certificate
+            # Use RTL direction only for Arabic with RAQM
+            direction = 'rtl' if (self.use_raqm and self.language == 'ar') else None
+            
             draw.text(
                 (x, y),
                 display_text,
                 fill='#61d3eb',  # Custom cyan color
                 font=font,
                 anchor='mm',  # Middle-middle anchor for centered text
-                direction='rtl' if self.use_raqm else None  # RTL for Arabic
+                direction=direction
             )
             
             # Convert RGBA to RGB (remove alpha channel for PNG compatibility)

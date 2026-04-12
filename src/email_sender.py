@@ -3,7 +3,7 @@
 Handles creation and distribution of personalized HTML emails with:
   - Inline header images and social media icons
   - Certificate PDF/PNG attachments
-  - Arabic/RTL text support
+    - Arabic/RTL text support
   - SMTP connection with TLS encryption
   - Error tracking and logging
 
@@ -26,10 +26,7 @@ from config import (
     EMAIL_HOST_USER,
     EMAIL_HOST_PASSWORD,
     EMAIL_USE_TLS,
-    SUBJECT,
-    MESSAGE_TEMPLATE,
-    MESSAGE_CONTENT,
-    EVENT_NAME
+    get_email_config
 )
 from template_handler import render_template
 from csv_handler import save_failed_emails
@@ -54,7 +51,6 @@ def create_email_message(recipient_name, recipient_email, attachment_path):
         recipient_name: Recipient's full name for personalization
         recipient_email: Recipient's email address
         attachment_path: Path to certificate file to attach
-        
     Returns:
         MIMEMultipart: Complete email message ready to send
         
@@ -62,11 +58,14 @@ def create_email_message(recipient_name, recipient_email, attachment_path):
         FileNotFoundError: If certificate or template images are missing
     """
     try:
+        # Use Arabic email configuration
+        email_config = get_email_config()
+        
         # Create the root message with 'related' type for inline images
         msg = MIMEMultipart('related')
         msg['From'] = EMAIL_HOST_USER
         msg['To'] = recipient_email
-        msg['Subject'] = SUBJECT
+        msg['Subject'] = email_config['subject']
 
         # Create alternative part (allows HTML + fallback plain text)
         msgAlternative = MIMEMultipart('alternative')
@@ -76,8 +75,7 @@ def create_email_message(recipient_name, recipient_email, attachment_path):
         html_content = render_template(
             'email_template.html',
             name=recipient_name,
-            message=MESSAGE_CONTENT,
-            event_name=EVENT_NAME
+            event_name=email_config['event_name']
         )
         msgAlternative.attach(MIMEText(html_content, 'html', 'utf-8'))
 
@@ -135,7 +133,6 @@ def send_email(recipient_name, recipient_email, attachment_path):
         recipient_name: Recipient's full name
         recipient_email: Recipient's email address
         attachment_path: Path to certificate file
-        
     Returns:
         bool: True if email sent successfully
         
@@ -181,7 +178,6 @@ def send_batch_emails(recipients_data, certificates_dir=None):
     Args:
         recipients_data: List of dicts with 'name' and 'email' keys
         certificates_dir: Path to certificates folder (optional)
-        
     Returns:
         dict: Summary with 'success', 'failure', and 'total' counts
     """
@@ -197,7 +193,7 @@ def send_batch_emails(recipients_data, certificates_dir=None):
         certificates_dir = Path(certificates_dir)
     
     # Log start of batch process
-    logging.info(f"Starting batch email process for {len(recipients_data)} recipients")
+    logging.info(f"Starting batch email process for {len(recipients_data)} recipients (Language: Arabic)")
     logging.info(f"Using certificates directory: {certificates_dir}")
     
     # Process each recipient individually
@@ -215,7 +211,7 @@ def send_batch_emails(recipients_data, certificates_dir=None):
                 logging.error(f"Certificate not found for {name} at {certificate_path}")
                 raise FileNotFoundError(f"Certificate not found for {name}")
             
-            # Send email
+            # Send email with Arabic template
             send_email(
                 recipient_name=name,
                 recipient_email=recipient['email'],

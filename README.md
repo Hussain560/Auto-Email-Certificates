@@ -95,6 +95,15 @@ Auto-Email-Certificates/
 
 ## 📝 Preparing Your Data
 
+### CSV Extraction Utility
+
+If you are starting from a survey export, use `data/extract_data.py` to generate `data/recipients.csv`.
+
+- Supports semicolon-separated exports from Google Forms / Excel
+- Cleans hidden characters and extra spaces from names and emails
+- Normalizes English names into capitalized form for certificate output
+- Removes duplicate email addresses automatically
+
 ### Recipients CSV
 
 Create a `recipients.csv` file in the `data/` folder with the following format:
@@ -130,6 +139,7 @@ python src/main.py
 Certificate Management System
 ========================================
 
+0. Change Language
 1. Generate Certificates
 2. Send Emails
 3. Exit
@@ -138,6 +148,7 @@ Certificate Management System
 ### Available Options
 
 1. **Generate Certificates**
+   - Uses the selected language for certificate generation
    - Reads `data/recipients.csv`
    - Creates personalized PNG certificates
    - Saves to `Certificates/` folder
@@ -146,6 +157,10 @@ Certificate Management System
    - Sends HTML emails with embedded images
    - Attaches generated certificates
    - Logs failures to `data/not_sent_emails.csv`
+
+### Recipient Name Formatting
+
+The extraction script keeps full names and normalizes English names to title case so certificates look cleaner. For example, `nooraleeman adel al-shawesh` becomes `Nooraleeman Adel Al-Shawesh`.
 
 3. **Exit**
    - Closes the application

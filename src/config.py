@@ -35,26 +35,19 @@ EMAIL_HOST_USER = os.getenv('EMAIL_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_PASSWORD')
 EMAIL_USE_TLS = True
 
-# Email content
-EVENT_NAME = 'CTF COMPETITION'
-
+# Email configuration (content is in template)
+EVENT_NAME = 'CySA+ - CompTIA Prep Course'
 SUBJECT = f'🎉 تهانينا بحصولك على شهادة حضور {EVENT_NAME}!'
-MESSAGE_TEMPLATE = f'''السلام عليكم ورحمة الله وبركاته,
 
-نبارك لك حصولك على شهادة حضور {EVENT_NAME}! 🥳✨.
-
-لقد أظهرت إبداعًا وحماسًا لا مثيل لهما، وكنت جزءًا من تجربة فريدة تجمع بين التعلم والعمل الجماعي في مجال الأمن السيبراني.
-
-تجد الشهادة في المرفقات
-
-نشكركم مرة أخرى، ونتمنى لكم دوام التوفيق والنجاح في مسيرتكم التعليمية والمهنية 
-
-مع أطيب التحيات،
-نادي الأمن السيبراني'''
-
-# MESSAGE_CONTENT should NOT include the congratulatory line
-MESSAGE_CONTENT = f'''لقد أظهرت إبداعًا وحماسًا لا مثيل لهما، وكنت جزءًا من تجربة فريدة تجمع بين التعلم والعمل الجماعي في مجال الأمن السيبراني.
-
-تجد الشهادة في المرفقات
-
-نشكركم مرة أخرى، ونتمنى لكم دوام التوفيق والنجاح في مسيرتكم التعليمية والمهنية'''
+def get_email_config():
+    """Get email subject and event name.
+    
+    Note: Email content is now in the HTML template for easier management.
+    
+    Returns:
+        dict: Configuration with subject and event_name
+    """
+    return {
+        'subject': SUBJECT,
+        'event_name': EVENT_NAME
+    }

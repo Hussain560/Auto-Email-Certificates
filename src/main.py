@@ -1,11 +1,13 @@
 """Main Application Entry Point
 
 Provides an interactive CLI menu for:
-  1. Generating certificates from recipient CSV
-  2. Sending personalized emails with certificates
-  3. Exiting the application
+  1. Selecting language (Arabic/English)
+  2. Generating certificates from recipient CSV
+  3. Sending personalized emails with certificates
+  4. Exiting the application
 
 Flow:
+  - Select language
   - Display menu options
   - Handle user input
   - Execute selected operation
@@ -30,6 +32,9 @@ BASE_DIR = Path(__file__).parent.parent
 csv_path = BASE_DIR / 'data' / 'recipients.csv'
 certificates_dir = BASE_DIR / 'Certificates'
 
+# Global language setting
+SELECTED_LANGUAGE = 'ar'  # Default to Arabic
+
 def clear_screen():
     """Clear the terminal screen (Windows/Unix compatible)."""
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -43,6 +48,7 @@ def generate_certificates():
       3. Generate PNG for each recipient
       4. Log success/failure for each certificate
     """
+    global SELECTED_LANGUAGE
     try:
         # Ensure required paths exist before starting
         if not csv_path.exists():
@@ -51,10 +57,10 @@ def generate_certificates():
             raise FileNotFoundError(f"Certificates directory not found at {certificates_dir}")
 
         # Set up certificate generator (validates templates exist)
-        cert_generator = CertificateGenerator()
+        cert_generator = CertificateGenerator(language=SELECTED_LANGUAGE)
         
         # Load recipient list from CSV
-        logging.info("Starting certificate generation process")
+        logging.info(f"Starting certificate generation process (Language: {SELECTED_LANGUAGE})")
         recipients = read_recipients(csv_path)
         
         # Generate a certificate for each recipient
@@ -85,7 +91,7 @@ def send_emails():
     try:
         # Load recipient list
         recipients = read_recipients(csv_path)
-        logging.info("Starting email distribution process")
+        logging.info("Starting email distribution process (Language: Arabic)")
         # Send emails in batch and collect results
         results = send_batch_emails(recipients, certificates_dir)
 
@@ -102,40 +108,78 @@ def send_emails():
         logging.error(f"Process failed: {str(e)}")
         input("\nPress Enter to return to main menu...")
 
+def select_language():
+    """Display language selection menu and set global language."""
+    global SELECTED_LANGUAGE
+    clear_screen()
+    print("=" * 40)
+    print("  Select Language / اختر اللغة")
+    print("=" * 40)
+    print("\n1. English")
+    print("2. العربية (Arabic)")
+    print("\nPlease select a language (1-2):")
+    
+    while True:
+        choice = input().strip()
+        
+        if choice == '1':
+            SELECTED_LANGUAGE = 'en'
+            print("\nLanguage set to: English")
+            break
+        elif choice == '2':
+            SELECTED_LANGUAGE = 'ar'
+            print("\nاللغة المختارة: العربية")
+            break
+        else:
+            print("\nInvalid option. Please enter 1 or 2.")
+    
+    input("\nPress Enter to continue...")
+
 def display_menu():
     """Display interactive menu and handle user input.
     
     Menu options:
+      0. Change Language - Switch between Arabic/English
       1. Generate Certificates - Create PNG certificates from CSV
       2. Send Emails - Distribute certificates via email
       3. Exit - Close the application
     """
+    global SELECTED_LANGUAGE
+    
     while True:
         clear_screen()
+        lang_display = "English" if SELECTED_LANGUAGE == 'en' else "العربية"
         print("=" * 40)
         print("Certificate Management System")
+        print(f"Current Language: {lang_display}")
         print("=" * 40)
-        print("\n1. Generate Certificates")
+        print("\n0. Change Language / تغيير اللغة")
+        print("1. Generate Certificates")
         print("2. Send Emails")
         print("3. Exit")
-        print("\nPlease select an option (1-3):")
+        print("\nPlease select an option (0-3):")
         
         choice = input().strip()
         
-        if choice == '1':
+        if choice == '0':
+            select_language()
+        elif choice == '1':
             clear_screen()
             generate_certificates()
         elif choice == '2':
             clear_screen()
             send_emails()
         elif choice == '3':
-            print("\nGoodbye!")
+            print("\nGoodbye! / مع السلامة!")
             break
         else:
             print("\nInvalid option. Please try again.")
             input("Press Enter to continue...")
 
 def main():
+    # Initial language selection
+    select_language()
+    # Display main menu
     display_menu()
 
 if __name__ == "__main__":
