@@ -1,20 +1,19 @@
 
 # Auto Email Certificates
 
-Automate the creation of personalized certificates and send them as HTML emails with attachments. Ideal for events, workshops, and academic use. Supports batch processing, error logging, and Arabic/RTL text.
-
+Automate the creation of personalized certificates and send them as HTML emails with attachments. Ideal for events, workshops, and academic use. Supports batch processing, error logging, Arabic/RTL text, and bilingual certificate generation.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Auto--Email--Certificates-blue?logo=github)](https://github.com/Hussain560/Auto-Email-Certificates)
 
-Automated certificate generation and email distribution system. Generate personalized PNG certificates and send them via beautifully formatted HTML emails with inline images and attachments.
+Automated certificate generation and email distribution system. Generate personalized PNG certificates and send them via formatted HTML emails with inline images and attachments.
 
 ## ✨ Features
 
-- 🎓 **Certificate Generation** - Create personalized PNG certificates from templates
-- 📧 **Automated Email Distribution** - Send HTML emails with inline images and attachments
-- 🌍 **RTL & Arabic Support** - Full support for right-to-left languages
+- 🎓 **Certificate Generation** - Create personalized PNG certificates in English or Arabic
+- 📧 **Automated Email Distribution** - Send Arabic HTML emails with inline images and attachments
+- 🌍 **RTL & Arabic Support** - Full support for right-to-left rendering in certificates
 - 📊 **CSV-Based Input** - Easy recipient management with CSV files
 - 🔄 **Error Handling** - Automatic logging of failed sends for retry
 - 🖥️ **Cross-Platform** - Works on Windows, macOS, and Linux
@@ -36,10 +35,10 @@ Automated certificate generation and email distribution system. Generate persona
 2. **Create a virtual environment and activate it:**
    ```bash
    python -m venv .venv
-   
+
    # On Windows
    .venv\Scripts\activate
-   
+
    # On macOS/Linux
    source .venv/bin/activate
    ```
@@ -71,7 +70,7 @@ Automated certificate generation and email distribution system. Generate persona
 
 ```
 Auto-Email-Certificates/
-├── src/                        # Application source code
+├── src/
 │   ├── main.py                 # CLI entry point
 │   ├── certificate_generator.py # Certificate creation logic
 │   ├── email_sender.py         # SMTP and email handling
@@ -85,11 +84,11 @@ Auto-Email-Certificates/
 │   ├── email_template.html     # HTML email template
 │   ├── certificate_template.png # Certificate background
 │   ├── font.ttf                # Custom font for certificates
-│   ├── header.jpg              # Email header image
+│   ├── header.png              # Email header image
 │   └── icons/                  # Email icons
 ├── Certificates/               # Generated certificates output
 ├── requirements.txt            # Python dependencies
-├── .env.example               # Environment variables template
+├── .env.example                # Environment variables template
 └── README.md
 ```
 
@@ -97,7 +96,7 @@ Auto-Email-Certificates/
 
 ### CSV Extraction Utility
 
-If you are starting from a survey export, use `data/extract_data.py` to generate `data/recipients.csv`.
+If you are starting from a survey export, use [data/extract_data.py](data/extract_data.py) to generate [data/recipients.csv](data/recipients.csv).
 
 - Supports semicolon-separated exports from Google Forms / Excel
 - Cleans hidden characters and extra spaces from names and emails
@@ -119,9 +118,9 @@ Ahmed Ali,ahmed@example.com
 
 Place the following files in the `templates/` folder:
 - `certificate_template.png` - Background image for certificates
-- `font.ttf` - Font file for text rendering (supports Arabic/RTL)
+- `font.ttf` - Font file for text rendering (supports Arabic/RTL and English)
 - `email_template.html` - HTML template for emails
-- `header.jpg` - Email header image
+- `header.png` - Email header image
 - `icons/` - Folder containing email icons
 
 ## 🎯 Usage
@@ -137,6 +136,7 @@ python src/main.py
 ```
 ========================================
 Certificate Management System
+Current Language: English
 ========================================
 
 0. Change Language
@@ -154,28 +154,31 @@ Certificate Management System
    - Saves to `Certificates/` folder
 
 2. **Send Emails**
-   - Sends HTML emails with embedded images
+   - Sends Arabic HTML emails with embedded images
    - Attaches generated certificates
    - Logs failures to `data/not_sent_emails.csv`
+
+3. **Exit**
+   - Closes the application
 
 ### Recipient Name Formatting
 
 The extraction script keeps full names and normalizes English names to title case so certificates look cleaner. For example, `nooraleeman adel al-shawesh` becomes `Nooraleeman Adel Al-Shawesh`.
 
-3. **Exit**
-   - Closes the application
-
 ### Example Session
 
 ```
-Please select an option (1-3): 1
+Please select a language (1-2): 1
 
-2024-12-14 10:30:15 - INFO - Starting certificate generation process
-2024-12-14 10:30:15 - INFO - Successfully loaded 3 recipients from data\recipients.csv
-2024-12-14 10:30:16 - INFO - Generated certificate for Ahmed Ali
-2024-12-14 10:30:16 - INFO - Certificate saved: C:\...\Certificates\Ahmed_Ali.png
-...
-Certificate Generation Complete!
+========================================
+Certificate Management System
+Current Language: English
+========================================
+
+0. Change Language / تغيير اللغة
+1. Generate Certificates
+2. Send Emails
+3. Exit
 ```
 
 ## 🔧 Troubleshooting
@@ -184,8 +187,8 @@ Certificate Generation Complete!
 |-------|----------|
 | **SMTP Authentication Error** | Enable App Passwords for Gmail/Outlook, verify credentials in `.env` |
 | **Missing Templates** | Ensure all required files exist in `templates/` folder |
-| **Font Rendering Issues** | Verify `font.ttf` supports your character set (especially for Arabic/RTL) |
-| **CSV Parsing Errors** | Check CSV format: use `name,email` headers, UTF-8 encoding |
+| **Font Rendering Issues** | Verify `font.ttf` supports your character set, especially for Arabic/RTL and English certificate names |
+| **CSV Parsing Errors** | Check CSV format: semicolon exports are supported, and the extractor writes `data/recipients.csv` |
 | **Email Not Sending** | Check SMTP server, port (587), and TLS settings |
 
 ## 🤝 Contributing
@@ -204,7 +207,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👤 Author
 
-**Hussain Albayabi  |  KFU CCSIT Cybersecurity Club**
+**Hussain Albayabi | KFU CCSIT Cybersecurity Club**
 
 ## 🙏 Acknowledgments
 
